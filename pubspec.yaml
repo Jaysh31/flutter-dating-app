@@ -1,0 +1,45 @@
+name: dating_app
+description: "Home screen clone assignment - Flutter Clean Architecture + Bloc"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # State management
+  flutter_bloc: ^8.1.5
+  equatable: ^2.0.5
+
+  # Networking
+  dio: ^5.4.3+1
+
+  # Images
+  cached_network_image: ^3.3.1
+
+  # DI (lightweight service locator)
+  get_it: ^7.7.0
+
+  # Utils
+  intl: ^0.19.0
+  shimmer: ^3.0.0
+  video_player: ^2.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  bloc_test: ^9.1.7
+  mocktail: ^1.0.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/datingvideo.webm
+    - assets/images/hotel1.jpeg
+    - assets/images/hotel2.jpg

@@ -1,116 +1,176 @@
-# Dating App — Home Screen Assignment
+# Dating App – Flutter Home Screen Assignment
 
-A Flutter clone of the provided Home Screen recording: swipeable profile
-cards, expandable profile detail, a compliment bottom sheet + full
-"Compliment Ideas" page, notifications, chat list, and chat detail —
-plus a bottom nav (Home / Date Now / Admirers / Chat / Events).
+A Flutter-based dating application UI built as a home screen assignment. The app includes swipeable profile cards, expandable profile details, compliments, notifications, chat functionality, and event navigation.
 
-Home screen data comes live from `https://randomuser.me/api/?results=20`.
-All other screens are UI-only with working navigation, as required.
+## 📱 Screenshots
 
-## Architecture
+### Home Screen
+![Home Screen](screenshots/Home_Page.jpeg)
 
-Clean Architecture + MVVM-style separation, with Bloc as the state
-management / "ViewModel" layer:
+### Chat Screens
+| Chats | Chat Details |
+|---|---|
+| ![Chats](screenshots/Chats_page.jpeg) | ![Chat Details](screenshots/Chat_details_page.jpeg) |
 
-```
+### Events
+| Events | Event Details |
+|---|---|
+| ![Events](screenshots/Events_page.jpeg) | ![Event Page](screenshots/Event_Page2.jpeg) |
+
+### User Likes
+![User Likes](screenshots/User_likes_Page.jpeg)
+
+## ✨ Features
+
+- **Home Screen:** Swipeable profile cards with profile information.
+- **Profile Details:** Expandable profile detail view.
+- **Compliments:** Bottom sheet with compliment suggestions and a dedicated Compliment Ideas page.
+- **Notifications:** Notifications screen with navigation.
+- **Chat:** Chat list and individual chat detail screens.
+- **Events:** Events screen with navigation.
+- **Bottom Navigation:** Home, Date Now, Admirers, Chat, and Events.
+- **Pull to Refresh:** Refresh profile data from the API.
+- **Loading & Error States:** Shimmer loading UI and retry functionality.
+
+## 🛠️ Tech Stack
+
+- **Framework:** Flutter
+- **Language:** Dart
+- **State Management:** Flutter Bloc
+- **Architecture:** Clean Architecture with MVVM-style separation
+- **Networking:** Dio
+- **API:** Random User API
+- **Dependency Injection:** Project dependency injection setup
+
+## 🏗️ Architecture
+
+The project follows Clean Architecture principles with Bloc acting as the state management and ViewModel layer.
+
+```text
 lib/
-  core/            # colors, text styles, theme, network client, DI, reusable widgets
-  data/            # UserModel (JSON <-> entity), remote data source, repository impl
-  domain/          # UserEntity, UserRepository (abstract), GetUsersUseCase
-  presentation/
-    bloc/home/     # HomeBloc, HomeEvent, HomeState (loading / loaded / error)
-    screens/       # home, chat, notifications, date_now, admirers, events, menu, root
-    widgets/       # shared top app bar etc.
+├── core/
+│   ├── colors/
+│   ├── theme/
+│   ├── network/
+│   ├── di/
+│   └── widgets/
+│
+├── data/
+│   ├── models/
+│   ├── datasources/
+│   └── repositories/
+│
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+│
+└── presentation/
+    ├── bloc/
+    │   └── home/
+    ├── screens/
+    └── widgets/
 ```
 
-Data flow: `UI -> Bloc -> UseCase -> Repository (interface) -> RemoteDataSource -> Dio -> randomuser.me`.
-Screens only ever depend on the `HomeBloc` and domain `UserEntity` —
-never on Dio or JSON directly — so the data source could be swapped
-without touching any UI code.
+### Data Flow
 
-**Loading / Error / Pull-to-refresh:** `HomeBloc` emits `HomeLoading`,
-`HomeLoaded`, `HomeError`. The Home screen shows a shimmer placeholder
-while loading, a retry view on failure (`AppErrorView`), and wraps the
-card stack in a `RefreshIndicator` that dispatches `HomeRefreshRequested`.
+```text
+UI
+ ↓
+HomeBloc
+ ↓
+GetUsersUseCase
+ ↓
+UserRepository
+ ↓
+RemoteDataSource
+ ↓
+Dio
+ ↓
+Random User API
+```
 
-## IMPORTANT — one-time setup before you can build
+The presentation layer communicates with the domain layer rather than directly accessing API or JSON implementation details.
 
-This project ships **only the `lib/` Dart source, `pubspec.yaml`, and
-tests** — it does not include the generated `android/`, `ios/`, `web/`,
-etc. platform folders, since those are large, machine-generated, and
-regenerated automatically by the Flutter CLI. You must generate them
-once, on your machine, like this:
+## 🌐 API Integration
+
+Profile data is fetched from:
+
+https://randomuser.me/api/?results=20
+
+The application uses the Random User API to retrieve profile information, including:
+
+- Name and age
+- Gender
+- Location
+- Profile photos
+- Email and phone number
+
+Dating-specific display information, such as match percentage, trust percentage, reply time, profession, relationship goal, and distance, is deterministically derived from each user's stable ID.
+
+This ensures consistent display values across rebuilds.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or VS Code
+- Android Emulator or physical device
+
+### Installation
+
+**1. Clone the repository**
 
 ```bash
-# 1. Create a fresh scaffold (this generates android/, ios/, web/, etc.)
-flutter create --org com.yourname --project-name dating_app dating_app_scaffold
+git clone https://github.com/Jaysh31/dating-app-assignment.git
+```
 
-# 2. Copy this project's source into the scaffold, replacing its defaults
-cp -r dating_app/lib/.        dating_app_scaffold/lib/
-cp    dating_app/pubspec.yaml dating_app_scaffold/pubspec.yaml
-cp -r dating_app/test/.       dating_app_scaffold/test/
-cp -r dating_app/assets       dating_app_scaffold/assets 2>/dev/null || true
-cp    dating_app/analysis_options.yaml dating_app_scaffold/analysis_options.yaml
+**2. Navigate to the project directory**
 
-cd dating_app_scaffold
+```bash
+cd dating-app-assignment
+```
 
-# 3. Fetch packages
+**3. Install dependencies**
+
+```bash
 flutter pub get
 ```
 
-(Doing it this way — instead of `flutter create .` directly inside this
-folder — avoids the CLI asking to overwrite files and guarantees a
-clean platform scaffold.)
-
-## Run
+**4. Run the application**
 
 ```bash
 flutter run
 ```
 
-## Build the APK (deliverable #2)
+## 📦 Build APK
+
+To generate a release APK:
 
 ```bash
 flutter build apk --release
-# Output: build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Run tests
+APK output:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+## 🧪 Run Tests
 
 ```bash
 flutter test
 ```
 
-## Push to GitHub (deliverable #3)
+## 👨‍💻 Developer
 
-```bash
-git init
-git add .
-git commit -m "Home screen clone: Clean Architecture + Bloc + randomuser.me"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
+**Jayesh Wakle**
 
-Make sure your `.gitignore` (included) keeps `build/`, `.dart_tool/`,
-and platform build artifacts out of the repo.
+- GitHub: https://github.com/Jaysh31
 
-## Screen recording demo (deliverable #4)
+---
 
-Once `flutter run` is working on a device/emulator, record your screen
-doing: app launch → swipe a couple of cards (left/right) → tap a card
-to open the profile detail scroll → tap the rose to open the compliment
-sheet → tap "Try" to open Compliment Ideas → pick one → send → land in
-chat → back out → open Notifications → open the Chat tab → open a chat
-thread → try the other bottom nav tabs.
-
-## Notes on API data usage
-
-`UserModel.fromJson` (in `lib/data/models/user_model.dart`) maps every
-field randomuser.me actually provides (name, age, gender, location,
-photos, email, phone, dates) directly, and **deterministically derives**
-the dating-app-specific display fields the raw API doesn't have (match %,
-trust %, reply time, height, profession, relationship goal, distance) from
-each user's stable id — so a given profile always looks the same across
-rebuilds/refreshes instead of re-randomizing every frame.
+*Built with Flutter and Dart.*

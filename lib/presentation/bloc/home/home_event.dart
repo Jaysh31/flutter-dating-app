@@ -12,7 +12,7 @@ class HomeFetchProfilesRequested extends HomeEvent {
 
 class HomeRefreshRequested extends HomeEvent {
   const HomeRefreshRequested();
-}
+}      
 
 class HomeProfileSwiped extends HomeEvent {
   const HomeProfileSwiped(this.userId, this.liked);

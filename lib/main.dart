@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'core/di/service_locator.dart';
 import 'core/theme/app_theme.dart';
 import 'domain/usecases/get_users_usecase.dart';
@@ -19,7 +20,9 @@ class DatingApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<HomeBloc>(create: (_) => HomeBloc(sl<GetUsersUseCase>())),
+        BlocProvider<HomeBloc>(
+          create: (_) => HomeBloc(sl<GetUsersUseCase>()),
+        ),
       ],
       child: MaterialApp(
         title: 'Dating App',
